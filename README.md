@@ -6,3 +6,5 @@
 [Open MindSpace_Ai-Pixel](https://recentblockchain.github.io/MindSpace_Ai-Pixel/)
 
 [Open MindSpace_Ai-Particle](https://recentblockchain.github.io/MindSpace_Ai-Particle/)
+
+[Open MinSpace+ai_static](https://recentblockchain.github.io/MinSpace-ai_static/)
