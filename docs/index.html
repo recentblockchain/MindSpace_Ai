@@ -1,9 +1,9 @@
 ﻿<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mindscape Gallery</title><link rel="stylesheet" href="./gallery.css"><script defer src="./gallery.js"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mindscape Gallery</title><link rel="stylesheet" href="./gallery.css?v=2"><script defer src="./gallery.js?v=2"></script></head>
 <body><main>
 <header><p class="eyebrow">MINDSCAPE</p><h1>Behavioral Expressionism</h1></header>
-<div class="controls"><label>Artwork<select id="artwork"></select></label><label>Sound source<select id="track"></select></label><audio id="player" controls loop preload="none"></audio></div>
+<div class="controls"><button id="shuffle" disabled>Start random show</button><label>Artwork<select id="artwork"></select></label><label>Sound source<select id="track"></select></label><audio id="player" controls preload="none"></audio></div>
 <p id="status" role="status">Loading the gallery…</p>
-<figure id="projection" hidden><img id="image" alt=""><figcaption><span id="caption"></span><div><button id="motion" hidden>Show still frame</button><button id="fullscreen">Full screen</button><a id="download" download>Download artwork</a></div></figcaption></figure>
+<figure id="projection" hidden><div class="stage"><img id="image" alt=""><canvas id="particles" aria-hidden="true"></canvas></div><figcaption><span id="caption"></span><div><button id="motion" hidden>Show still frame</button><button id="fullscreen">Full screen</button><a id="download" download>Download artwork</a></div></figcaption></figure>
 </main></body></html>
