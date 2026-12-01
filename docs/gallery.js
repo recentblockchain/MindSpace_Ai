@@ -7,6 +7,11 @@ const status = byId('status');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let still = reduceMotion.matches;
 const secondsPerArtwork = 8;
+const soundProfiles = {
+  Rothko: {rate:.86, cutoff:1300, pan:-.2},
+  Pollock: {rate:1.12, cutoff:4200, pan:.15},
+  Krasner: {rate:1.01, cutoff:2700, pan:0},
+};
 const cloud = byId('particles'), brush = cloud.getContext('2d');
 const particles = Array.from({length:1100}, () => ({
   x: Math.random(), y: (Math.random() + Math.random() - 1),
@@ -65,8 +70,12 @@ async function load() {
 
   const artworkIds = Object.keys(works), trackIds = Object.keys(tracks);
   const shuffle = byId('shuffle');
-  let trackDeck = [], artworkDeck = [], cues = [], currentCue = -1;
-  let showRunning = false, audioContext, analyser, samples;
+  let trackDeck = [], artworkDeck = [], pendingArtwork, segmentStart;
+  let showRunning = false, audioContext, analyser, samples, tone, panner;
+  let rateVariation = 0;
+  const colorSample = document.createElement('canvas');
+  colorSample.width = colorSample.height = 16;
+  const colors = colorSample.getContext('2d', {willReadFrequently:true});
 
   function display() {
     const work = works[artwork.value];
@@ -84,16 +93,34 @@ async function load() {
     return artworkDeck.shift();
   }
 
-  function showArtworkAtAudioTime() {
-    if (!showRunning || player.paused) return;
-    const cue = Math.floor(player.currentTime / secondsPerArtwork);
-    if (cue === currentCue) return;
-    while (cues.length <= cue + 1) cues.push(randomArtwork(cues.at(-1) ?? artwork.value));
-    currentCue = cue;
-    artwork.value = cues[cue];
-    display();
-    const next = works[cues[cue + 1]];
-    new Image().src = media(next.animated && still ? next.poster : next.file);
+  function applyArtworkSound(sampleImage = false) {
+    const work = works[pendingArtwork ?? artwork.value];
+    const {rate, cutoff, pan} = soundProfiles[work.group];
+    player.defaultPlaybackRate = player.playbackRate = rate + rateVariation;
+    if (!tone) return;
+    let brightness = .5, warmth = 0;
+    if (sampleImage && colors && image.naturalWidth) {
+      colors.drawImage(image,0,0,16,16);
+      const pixels = colors.getImageData(0,0,16,16).data;
+      let light = 0, temperature = 0;
+      for (let i=0;i<pixels.length;i+=4) {
+        const [red,green,blue] = [pixels[i],pixels[i+1],pixels[i+2]];
+        light += .2126*red+.7152*green+.0722*blue;
+        temperature += red-blue;
+      }
+      brightness = light/(256*255);
+      warmth = temperature/(256*255);
+    }
+    const now = audioContext.currentTime;
+    tone.frequency.setTargetAtTime(cutoff*(.65+brightness*.9),now,.12);
+    panner?.pan.setTargetAtTime(pan+warmth*.45,now,.12);
+  }
+
+  function advanceWithAudio() {
+    if (showRunning && !player.paused && segmentStart !== undefined &&
+        player.currentTime-segmentStart >= secondsPerArtwork) {
+      startRandomPair();
+    }
   }
 
   function reactToAudio() {
@@ -104,7 +131,7 @@ async function load() {
       brush?.clearRect(0,0,cloud.width,cloud.height);
       return;
     }
-    showArtworkAtAudioTime();
+    advanceWithAudio();
     analyser.getFloatTimeDomainData(samples);
     const power = samples.reduce((sum, sample) => sum + sample * sample, 0);
     const rms = Math.sqrt(power / samples.length);
@@ -114,11 +141,16 @@ async function load() {
 
   async function startRandomPair() {
     if (!trackDeck.length) trackDeck = shuffled(trackIds, track.value);
+    const nextArtwork = randomArtwork(pendingArtwork ?? artwork.value);
+    pendingArtwork = nextArtwork;
+    segmentStart = undefined;
     track.value = trackDeck.shift();
-    player.src = media(tracks[track.value].file);
-    cues = [];
-    currentCue = -1;
+    player.src = media(tracks[track.value].file) + '#t=' + Math.floor(Math.random()*45);
     showRunning = true;
+    rateVariation = (Math.random()-.5)*.08;
+    applyArtworkSound();
+    const work = works[nextArtwork];
+    new Image().src = media(work.animated && still ? work.poster : work.file);
     shuffle.textContent = 'Shuffle again';
     status.textContent = '';
     try {
@@ -134,7 +166,13 @@ async function load() {
       analyser = audioContext.createAnalyser();
       analyser.fftSize = 512;
       samples = new Float32Array(analyser.fftSize);
-      audioContext.createMediaElementSource(player).connect(analyser).connect(audioContext.destination);
+      tone = audioContext.createBiquadFilter();
+      tone.type = 'lowpass';
+      panner = audioContext.createStereoPanner?.();
+      audioContext.createMediaElementSource(player).connect(tone);
+      if (panner) tone.connect(panner).connect(analyser);
+      else tone.connect(analyser);
+      analyser.connect(audioContext.destination);
       requestAnimationFrame(reactToAudio);
     }
     audioContext?.resume().catch(() => {});
@@ -142,10 +180,17 @@ async function load() {
   };
   player.addEventListener('playing', () => {
     status.textContent = '';
-    showArtworkAtAudioTime();
+    if (showRunning && pendingArtwork) {
+      segmentStart = player.currentTime;
+      artwork.value = pendingArtwork;
+      pendingArtwork = undefined;
+      display();
+    }
   });
-  player.addEventListener('timeupdate', showArtworkAtAudioTime);
-  player.addEventListener('seeked', showArtworkAtAudioTime);
+  player.addEventListener('timeupdate', advanceWithAudio);
+  player.addEventListener('seeked', () => {
+    if (showRunning && !pendingArtwork) segmentStart = player.currentTime;
+  });
   player.addEventListener('ended', () => { if (showRunning) startRandomPair(); });
   player.addEventListener('error', () => {
     if (track.value) status.textContent = 'The selected recording could not load.';
@@ -155,16 +200,22 @@ async function load() {
   motion.onclick = () => { still = !still; display(); };
   track.onchange = () => {
     showRunning = false;
+    pendingArtwork = undefined;
+    segmentStart = undefined;
     shuffle.textContent = 'Start random show';
     status.textContent = '';
     player.pause();
     const selected = tracks[track.value];
     if (selected) player.src = media(selected.file);
     else player.removeAttribute('src');
+    player.defaultPlaybackRate = player.playbackRate = 1;
+    if (tone) tone.frequency.setTargetAtTime(20000,audioContext.currentTime,.12);
+    panner?.pan.setTargetAtTime(0,audioContext.currentTime,.12);
     player.load();
   };
   image.onerror = () => { status.textContent = 'The selected artwork could not load.'; };
   image.onload = () => {
+    if (showRunning && !pendingArtwork) applyArtworkSound(true);
     if (showRunning && !reduceMotion.matches) {
       image.animate([{opacity:.35},{opacity:1}],{duration:550,easing:'ease-out'});
     }
