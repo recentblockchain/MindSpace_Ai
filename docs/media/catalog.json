@@ -1,0 +1,116 @@
+{
+  "artwork": {
+    "rothko-1": {
+      "label": "Animated Geometric Heatmap Mosaic",
+      "group": "Rothko",
+      "file": "rothko-1.gif",
+      "poster": "rothko-1-still.png",
+      "animated": true
+    },
+    "rothko-2": {
+      "label": "Luminous Painterly Mosaic Grid",
+      "group": "Rothko",
+      "file": "rothko-2.png",
+      "animated": false
+    },
+    "rothko-3": {
+      "label": "Vibrant Geometric Mosaic Grid",
+      "group": "Rothko",
+      "file": "rothko-3.png",
+      "animated": false
+    },
+    "rothko-4": {
+      "label": "Vivid Abstract Heatmap Mosaic",
+      "group": "Rothko",
+      "file": "rothko-4.png",
+      "animated": false
+    },
+    "rothko-5": {
+      "label": "Vivid Stained-Glass Color Grid",
+      "group": "Rothko",
+      "file": "rothko-5.png",
+      "animated": false
+    },
+    "pollock-1": {
+      "label": "Pulsing Neural Network Grid",
+      "group": "Pollock",
+      "file": "pollock-1.gif",
+      "poster": "pollock-1-still.png",
+      "animated": true
+    },
+    "pollock-2": {
+      "label": "Fiery Neural Network Constellation",
+      "group": "Pollock",
+      "file": "pollock-2.png",
+      "animated": false
+    },
+    "pollock-3": {
+      "label": "Five-Panel Glowing Neural Network Gallery",
+      "group": "Pollock",
+      "file": "pollock-3.png",
+      "animated": false
+    },
+    "pollock-4": {
+      "label": "Neon Cosmic Network Web",
+      "group": "Pollock",
+      "file": "pollock-4.png",
+      "animated": false
+    },
+    "pollock-5": {
+      "label": "Radiant Interwoven Network Constellation",
+      "group": "Pollock",
+      "file": "pollock-5.png",
+      "animated": false
+    },
+    "pollock-6": {
+      "label": "Vibrant Multicolor Neural Network",
+      "group": "Pollock",
+      "file": "pollock-6.png",
+      "animated": false
+    },
+    "krasner-1": {
+      "label": "Abstract Rainbow Network Mosaic",
+      "group": "Krasner",
+      "file": "krasner-1.png",
+      "animated": false
+    },
+    "krasner-2": {
+      "label": "Colorful Abstract Network Swirl",
+      "group": "Krasner",
+      "file": "krasner-2.png",
+      "animated": false
+    },
+    "krasner-3": {
+      "label": "Colorful Curving Network Lattice",
+      "group": "Krasner",
+      "file": "krasner-3.png",
+      "animated": false
+    },
+    "krasner-4": {
+      "label": "Vibrant Curved Network Web",
+      "group": "Krasner",
+      "file": "krasner-4.png",
+      "animated": false
+    },
+    "krasner-5": {
+      "label": "Vibrant Rainbow Network Mosaic",
+      "group": "Krasner",
+      "file": "krasner-5.png",
+      "animated": false
+    }
+  },
+  "tracks": {
+    "cage": {
+      "label": "Cage · Ryoanji",
+      "file": "demo_cage_ryoanji.wav"
+    },
+    "drift": {
+      "label": "Drift · Four minutes",
+      "file": "demo_drift_4min.wav"
+    },
+    "glass": {
+      "label": "Glass",
+      "file": "demo_glass.wav"
+    }
+  }
+}
