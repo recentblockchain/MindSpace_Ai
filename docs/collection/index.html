@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindSpace AI | Gallery collection</title>
+  <meta name="description" content="Open the Original, Pixel, Particle and Static editions of MindSpace AI and browse their GitHub repositories.">
+  <style>
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: dark;
+      font: 100%/1.5 system-ui, sans-serif;
+      color: #f0f4ff;
+      background: #090f1c;
+      --muted: #bec9dd;
+      --accent: #a4d2ff;
+    }
+    body { margin: 0 }
+    main { width: min(92%, 81rem); margin: 0 auto; padding: clamp(2rem, 7vh, 6rem) 0 }
+    header { margin-bottom: clamp(1.7rem, 5vh, 3rem) }
+    p, h1, h2 { margin: 0 }
+    .label {
+      display: flex; gap: .85rem; align-items: center; color: var(--accent);
+      font-size: .75rem; font-weight: 650; letter-spacing: .16em; text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -.06em; line-height: 1.05; margin: .22em 0 }
+    header p:last-child { color: var(--muted); font-size: clamp(1rem, 1.45vw, 1.18rem) }
+    strong { color: #edf4ff; font-weight: 600 }
+    .galleries { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 1.55vw, 1.4rem) }
+    article { display: flex; flex-direction: column; min-width: 0 }
+    img { width: 100%; display: block; aspect-ratio: 5/4; object-fit: cover; border-radius: .7rem; background: #142037 }
+    h2 { margin: .68em 0 .16em; font-size: 1.6rem; letter-spacing: -.035em }
+    article p { flex: 1; font-size: .98rem; color: var(--muted); margin-bottom: 1.35rem }
+    .links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; border-top: 1px solid #384358; padding-top: .45rem }
+    a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.8rem; color: var(--accent); font-size: .93rem; font-weight: 600; text-decoration: none }
+    a:last-child { color: var(--muted); font-weight: 500 }
+    a:hover { color: white; text-decoration: underline; text-underline-offset: .3em }
+    a:focus-visible { outline: 3px solid #ffe29e; outline-offset: 3px; border-radius: .1rem }
+    @media (max-width: 72rem) {
+      .galleries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem }
+      img { aspect-ratio: 16/9 }
+    }
+    @media (max-width: 38rem) {
+      main { width: 89% }
+      .label { font-size: .68rem; letter-spacing: .11em; gap: .5rem }
+      .galleries { grid-template-columns: minmax(0, 1fr) }
+      article p { margin-bottom: 1rem }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="label">
+        <svg width="38" height="26" viewBox="0 0 38 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 11v4M7 7v12M12 2v22M17 9v8M22 5v16M27 8v10M32 11v4M37 12v2"/>
+        </svg>
+        Behavioral Expressionism
+      </p>
+      <h1>MindSpace AI</h1>
+      <p>Choose a gallery, then select <strong>Start random show</strong> to pair artwork with music.</p>
+    </header>
+    <div class="galleries">
+      <article>
+        <img src="https://recentblockchain.github.io/MindSpace_Ai/media/pollock-1-still.png" alt="">
+        <h2>Original</h2>
+        <p>Watch the artwork move with the bass, midrange and treble.</p>
+        <div class="links">
+          <a href="https://recentblockchain.github.io/MindSpace_Ai/" aria-label="Open gallery, Original">Open gallery <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+          <a href="https://github.com/recentblockchain/MindSpace_Ai" aria-label="Repository for Original on GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18"/></svg> Repository</a>
+        </div>
+      </article>
+      <article>
+        <img src="https://recentblockchain.github.io/MindSpace_Ai-Pixel/media/rothko-1-still.png" alt="">
+        <h2>Pixel</h2>
+        <p>See the colors of an artwork break into a cloud of moving pixels.</p>
+        <div class="links">
+          <a href="https://recentblockchain.github.io/MindSpace_Ai-Pixel/" aria-label="Open gallery, Pixel">Open gallery <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+          <a href="https://github.com/recentblockchain/MindSpace_Ai-Pixel" aria-label="Repository for Pixel on GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18"/></svg> Repository</a>
+        </div>
+      </article>
+      <article>
+        <img src="https://recentblockchain.github.io/MindSpace_Ai-Particle/media/ar-particle-cloud.jpg" alt="">
+        <h2>Particle</h2>
+        <p>Follow the live frequency bars or watch the particle cloud film.</p>
+        <div class="links">
+          <a href="https://recentblockchain.github.io/MindSpace_Ai-Particle/" aria-label="Open gallery, Particle">Open gallery <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+          <a href="https://github.com/recentblockchain/MindSpace_Ai-Particle" aria-label="Repository for Particle on GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18"/></svg> Repository</a>
+        </div>
+      </article>
+      <article>
+        <img src="https://recentblockchain.github.io/MinSpace-ai_static/media/krasner-2.png" alt="">
+        <h2>Static</h2>
+        <p>Listen to the music while the artwork stays still.</p>
+        <div class="links">
+          <a href="https://recentblockchain.github.io/MinSpace-ai_static/" aria-label="Open gallery, Static">Open gallery <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+          <a href="https://github.com/recentblockchain/MinSpace-ai_static" aria-label="Repository for Static on GitHub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18"/></svg> Repository</a>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
