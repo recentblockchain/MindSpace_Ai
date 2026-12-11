@@ -14,4 +14,4 @@ Choose a gallery to view the artwork and hear the music, or open its repository 
 
 In Original, Pixel, Particle and Static, select **Start random show** to pair artwork with music. Use the **Artwork** and **Sound source** menus to choose a pairing yourself.
 
-In Mindaspace_BF, select **Open Exhibition with sound** to play the five-minute artworks with their synchronized soundtracks.
+In Mindaspace_BF, select **Open Exhibition with sound** to play the five-minute artworks with their synchronized soundtracks. Read [about the exhibition](https://recentblockchain.github.io/Bellefonte_Exhibition/1210-Demo_Code/about.html) for the artworks and system structure.
